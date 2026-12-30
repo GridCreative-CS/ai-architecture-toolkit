@@ -5,7 +5,7 @@ license: MIT
 compatibility: Designed for skills-compatible coding agents, including Claude Code and GitHub Copilot (VS Code). Assumes write access to the repository workspace and ability to run tests/build commands.
 metadata:
   author: Gridcreative Holding B.V.  by Jursley Koots
-  version: "1.4.0"
+  version: "1.4.1"
 ---
 
 # Part Executor (TDD)
@@ -341,7 +341,12 @@ Remediation stays inside the same Part and keeps TDD discipline. Required:
 7. Write §10b: per finding, the fix (`file:line`), the test re-run and its
    result, the branches touched, the shared surfaces touched, and the
    no-weakened-assertion confirmation.
-8. Record a **new review snapshot** — the re-review reviews the remediation
+8. **Check every revised document**, including the quality report. Replace
+   contradictory text wherever it appears. Verify claims about which cases
+   the code handles against the implementation and test results. Reconcile
+   counts and lists with the evidence or explicitly withdraw them. The
+   reviewer repeats these checks in re-review item 6.
+9. Record a **new review snapshot** — the re-review reviews the remediation
    diff separately, so it needs the post-review base.
 
 Then hand back for re-review. The Part is `DONE` only after an `APPROVED` or

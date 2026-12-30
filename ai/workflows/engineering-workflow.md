@@ -366,8 +366,10 @@ start) until a re-review returns `APPROVED` or `APPROVED WITH NOTES`.
 requires: re-running every previous finding's test; confirming no assertion
 was weakened, loosened, removed, or skipped; reviewing the remediation diff
 separately from the original; checking every branch the remediation touches;
-and confirming §3b was updated. This matters most when the remediation touched
-a shared API, design-system component, or shared hook — re-run dimension D9
+confirming §3b was updated; and checking that corrections replaced all
+contradictory text and that claims, counts, and lists match the evidence
+in every revised document. When remediation touches a shared API,
+design-system component, or shared hook, re-run dimension D9
 against the remediation diff on its own.
 
 ## Step 6b — Integrated Slice Verification (Mandatory for UI Slices)

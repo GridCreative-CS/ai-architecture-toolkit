@@ -1,10 +1,19 @@
 # Version
 
-AI Architecture Toolkit — **v4.7.0**
+AI Architecture Toolkit — **v4.7.1**
 
 Projects adopting the toolkit should record this version in their project `CLAUDE.md`. Breaking workflow changes (renumbered steps, renamed output paths, changed handoff contracts) are marked **BREAKING** below, with the migration action a project must take.
 
 ## Changelog
+
+### v4.7.1 — 2026-08-25
+
+Review calibration release. Calibration source: a five-round blocker remediation on the reference project, where the code under remediation was byte-identical and independently confirmed correct from round 3 onward, yet rounds 4 and 5 were still rejected — every late finding was an accuracy failure in the remediation record itself (a correction inserted under stale text it contradicted, an overclaimed mechanism reach, a surviving stale count). The verdicts were correct per the severity scale; what the toolkit lacked was (a) an explicit severity rule for the case where the reviewed artifact *is* the record, and (b) any authoring discipline that stops corrections accreting next to the text they correct. Wording additions only — no check renumbered, no verdict vocabulary changed, no output path renamed, no handoff-contract change. Not breaking; no migration needed.
+
+- **Review severity.** Both modes of `ai/prompts/code-quality-reviewer.md` distinguish a false claim that could conceal missing verification (Blocker) from a material reporting error where independent evidence still proves the requirement (Major). Both require rejection. Minor editorial issues leave the claim intact.
+- **Remediation.** In `part-executor-tdd` v1.4.1, step 8 checks every revised document before step 9 records the new snapshot. Replace contradictions, verify the scope of each claim, and correct or explicitly withdraw stale counts and lists.
+- **Re-review.** Item 6 requires the reviewer to repeat the document checks. Engineering Step 6a and the reviewer agent checklist now include this requirement.
+- **Versions.** The README badge tracks the toolkit release. The MCP server stays at v1.0.0 and `plan-decomposer` stays at v2.4.0.
 
 ### v4.7.0 — 2026-08-21
 

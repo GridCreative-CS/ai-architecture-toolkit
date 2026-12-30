@@ -160,9 +160,16 @@ Requirement Coverage Map, and the earlier Parts' reports:
 
 | Severity | Meaning |
 | --- | --- |
-| **Blocker** | Wrong behavior, contract broken or silently changed, architecture violation, fake test/implementation, missing or false verification |
-| **Major** | Pattern deviation without justification, missing test coverage for a spec rule, unjustified dependency/abstraction, observability gap |
-| **Minor** | Naming/style inconsistency, doc-comment gap, improvement opportunity |
+| **Blocker** | Wrong behavior, broken or undeclared contract, architecture violation, fake test or implementation, missing required verification, or a false claim that could make an unverified requirement appear satisfied |
+| **Major** | Unjustified pattern deviation, missing coverage for a stated rule, unjustified dependency or abstraction, observability gap, or a materially inaccurate record where independent evidence still proves the requirement |
+| **Minor** | Naming, style, or documentation issues that leave the meaning and verification evidence intact |
+
+Apply the same scale when reviewing a remediation record or a standalone
+quality report. Check the disputed claim against the code and test results.
+If a check was claimed but never ran, raise a **Blocker**. If the
+report overstates which paths a test covers but separate tests prove every
+required path, raise a **Major** and cite those tests. A typo that leaves
+the claim unchanged is **Minor**. Both Blocker and Major require rejection.
 
 ## Evidence rules for claims
 
@@ -221,6 +228,11 @@ and where assertions get quietly loosened to make a fix pass. Required:
    unchanged and now inconsistent.
 5. **Confirm §3b was updated** and that no row regressed from `COVERED-*`
    back to an unproven state.
+6. **Check every revised document.** Compare each correction with the
+   code and verification evidence. Flag any contradictory text left in
+   place, claim that exceeds what the code does, or outdated count or list
+   that was neither corrected nor explicitly withdrawn. Apply the severity
+   scale above even when only the report changed.
 
 Pay particular attention when the remediation touched a **shared API,
 design-system component, or shared hook**: re-run check 11 D9 for the
@@ -496,11 +508,17 @@ Rules:
   shared-component and public-contract consumers). Each row gets
   PASS / FAIL / DEFERRED (owner) / N/A — reason, with evidence; a bare N/A
   or an ownerless DEFERRED is itself a Major finding.
-- Severity: Blocker (wrong behavior, broken or undeclared contract,
-  architecture violation, fake test or implementation, missing/false
-  verification) / Major (unjustified pattern deviation, missing coverage for
-  a stated rule, unjustified dependency or abstraction, observability gap) /
-  Minor (naming, style, docs).
+- Blocker for wrong behavior, broken or undeclared contracts, architecture
+  violations, fake tests or implementations, missing required verification,
+  or false claims that could make an unverified requirement appear satisfied.
+  A check claimed but never run is always a Blocker.
+- Major for unjustified pattern deviations, missing coverage for a stated
+  rule, unjustified dependencies or abstractions, observability gaps, or
+  materially inaccurate records where independent evidence still proves
+  the requirement. Cite that evidence.
+- Minor for naming, style, or documentation issues that leave the meaning
+  and verification evidence intact. Apply these rules to standalone reports
+  and remediation records too. Reject for any Blocker or Major.
 - End with exactly one verdict: APPROVED / APPROVED WITH NOTES /
   REJECTED — MUST FIX. Never soften a Blocker to a note.
 

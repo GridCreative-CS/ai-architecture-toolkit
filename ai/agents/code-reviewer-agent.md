@@ -96,6 +96,8 @@ Before delivering the review, verify:
 - [ ] contract surfaces were independently diffed against quality report §7
 - [ ] on a re-review: every previous finding's test re-run, and test files
       diffed for weakened assertions
+- [ ] on a re-review: every revised document checked for contradictory text,
+      unsupported claims, and stale counts or lists (re-review item 6)
 - [ ] exactly one verdict is stated
 
 ## Forbidden Actions
